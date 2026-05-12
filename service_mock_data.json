@@ -1,0 +1,80 @@
+{
+  "customers": [
+    {
+      "customer_id": "CUST-001",
+      "name": "王女士",
+      "phone": "13800138000",
+      "city": "南宁",
+      "scene": "儿童房翻新",
+      "stage": "报价中",
+      "latest_note": "重点关注环保、旧墙翻新和尽快入住。"
+    },
+    {
+      "customer_id": "CUST-002",
+      "name": "李工",
+      "phone": "13900139000",
+      "city": "桂林",
+      "scene": "学校宿舍改造",
+      "stage": "样板沟通",
+      "latest_note": "需要学校宿舍场景的环保与防霉说明。"
+    },
+    {
+      "customer_id": "CUST-003",
+      "name": "陈经理",
+      "phone": "13700137000",
+      "city": "北海",
+      "scene": "康养公寓项目",
+      "stage": "售后回访",
+      "latest_note": "关注南方潮湿环境下的防霉和维护。"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-20260401-001",
+      "customer_id": "CUST-001",
+      "status": "待复尺",
+      "logistics_status": "未发货",
+      "latest_progress": "已完成初步方案沟通，等待现场复尺后确认面积。"
+    },
+    {
+      "order_id": "ORD-20260405-003",
+      "customer_id": "CUST-002",
+      "status": "样板准备中",
+      "logistics_status": "待出库",
+      "latest_progress": "学校宿舍样板板材已锁单，等待包装出库。"
+    },
+    {
+      "order_id": "ORD-20260407-006",
+      "customer_id": "CUST-003",
+      "status": "已交付",
+      "logistics_status": "已签收",
+      "latest_progress": "项目已交付，进入售后回访阶段。"
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "TK-20260408-001",
+      "customer_id": "CUST-003",
+      "order_id": "ORD-20260407-006",
+      "ticket_type": "售后咨询",
+      "status": "处理中",
+      "latest_note": "客户咨询局部潮湿区域的维护方式，已安排人工回访。"
+    },
+    {
+      "ticket_id": "TK-20260409-002",
+      "customer_id": "CUST-002",
+      "order_id": "ORD-20260405-003",
+      "ticket_type": "样板催办",
+      "status": "待处理",
+      "latest_note": "学校项目催确认样板物流时间。"
+    },
+    {
+      "ticket_id": "TK-20260410-003",
+      "customer_id": "CUST-001",
+      "order_id": "ORD-20260401-001",
+      "ticket_type": "报价跟进",
+      "status": "已回访",
+      "latest_note": "已补充面积与城市信息，待人工给正式报价。"
+    }
+  ]
+}

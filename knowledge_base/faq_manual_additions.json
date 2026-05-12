@@ -1,0 +1,408 @@
+{
+  "version": "manual",
+  "taxonomy": [
+    {
+      "id": "company_profile",
+      "label": "公司与品牌",
+      "description": "用于公司介绍、品牌定位、适配客户类型等问题。"
+    },
+    {
+      "id": "product_positioning",
+      "label": "产品定位",
+      "description": "用于说明硅藻板是什么、适用部位和核心卖点。"
+    },
+    {
+      "id": "environmental_safety",
+      "label": "环保与安全",
+      "description": "用于无醛、环保、防火、安全等高频问题。"
+    },
+    {
+      "id": "health_experience",
+      "label": "健康体验",
+      "description": "用于健康感受、空气体验、居住舒适度等问题。"
+    },
+    {
+      "id": "moisture_mold",
+      "label": "调湿防潮与防霉",
+      "description": "用于南方潮湿、回南天、防霉等问题。"
+    },
+    {
+      "id": "thermal_acoustic",
+      "label": "保温隔热与隔音",
+      "description": "用于隔热、隔音、体感舒适度等问题。"
+    },
+    {
+      "id": "home_use_cases",
+      "label": "家装场景",
+      "description": "用于儿童房、老人房、旧房翻新、即装即住等问题。"
+    },
+    {
+      "id": "commercial_use_cases",
+      "label": "工程与公建场景",
+      "description": "用于学校、医院、养老、宿舍、公寓等工程场景。"
+    },
+    {
+      "id": "installation_renovation",
+      "label": "施工与旧改",
+      "description": "用于基层条件、施工周期、墙顶隔墙改造等问题。"
+    },
+    {
+      "id": "pricing_quotation",
+      "label": "报价与商务",
+      "description": "用于价格、报价条件、打样和商务推进。"
+    },
+    {
+      "id": "comparison_objections",
+      "label": "竞品对比与异议处理",
+      "description": "用于和普通板材、乳胶漆、石膏板的对比及客户质疑。"
+    },
+    {
+      "id": "service_support",
+      "label": "售后与服务流程",
+      "description": "用于订单查询、物流、售后、投诉、人工跟进。"
+    }
+  ],
+  "items": [
+    {
+      "id": "docfaq-001",
+      "category": "product_positioning",
+      "question": "亿库硅藻板防霉等级是多少？",
+      "aliases": [],
+      "answer": "0级",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-002",
+      "category": "product_positioning",
+      "question": "亿库硅藻板防火等级是多少？",
+      "aliases": [],
+      "answer": "不燃材料B1级",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-003",
+      "category": "product_positioning",
+      "question": "亿库硅藻板价格是多少?",
+      "aliases": [],
+      "answer": "根据板材的品类规格等因素而已，一般来说价格略高于普通板材，但其优良性能和环保特点使其具有较高的性价比。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-004",
+      "category": "product_positioning",
+      "question": "亿库硅藻板颜色可以选择吗？",
+      "aliases": [],
+      "answer": "亿库硅藻板出厂的颜色淡雅大气，基本可以符合日常需求。如果想要换其它颜色也是可以更改的",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-005",
+      "category": "product_positioning",
+      "question": "亿库硅藻板能否有效抵抗霉菌和细菌的生长？",
+      "aliases": [],
+      "answer": "亿库硅藻板大肠杆菌抗菌率达99.9%，金黄色葡萄球菌抗菌率98.6%，绿螺菌抗菌率98.6%，有效消除过敏源，防止交叉感染。防霉等级0级。是用作医院以及实验室的理想装修材料。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-006",
+      "category": "product_positioning",
+      "question": "亿库硅藻板的生产过程中是否产生有害物质排放？",
+      "aliases": [],
+      "answer": "亿库硅藻板的原材料选材环保，再加上生产过程中也不添加其它有害物质，在生产过程中更加不会产生有害物质的排放。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-007",
+      "category": "product_positioning",
+      "question": "亿库硅藻板是否适用于浴室的墙面和地面？",
+      "aliases": [],
+      "answer": "亿库硅藻板其防水、防霉的特性适合用于浴室的墙面和地面，淋雨冲刷的情况下也不会变形膨胀",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-008",
+      "category": "product_positioning",
+      "question": "亿库硅藻板在装饰设计中如何实现个性化定制？",
+      "aliases": [],
+      "answer": "亿库硅藻板可做室内外门窗、室内装潢、吊顶、橱柜、移门、内装饰用板、室内地板等，还可贴纸、布、PVC、木皮、铝板、瓷砖等饰面材料，还可以钉气钉、螺钉可切割。适用范围广，可改造空间大，作为个性化定制材料再合适不过了。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-009",
+      "category": "product_positioning",
+      "question": "亿库硅藻板是否支持定制图案和纹理？",
+      "aliases": [],
+      "answer": "可以，亿库硅藻板可以贴不同材料、款式的饰面材料",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-010",
+      "category": "product_positioning",
+      "question": "亿库硅藻板是否对宠物友好？",
+      "aliases": [],
+      "answer": "亿库硅藻板其防霉防虫、防水阻燃、无醛净醛、降噪吸音的特性不但对人类友好，对宠物也很友好",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-011",
+      "category": "product_positioning",
+      "question": "亿库硅藻板对家中电磁辐射是否有屏蔽作用？",
+      "aliases": [],
+      "answer": "会有大部分屏蔽作用",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-012",
+      "category": "product_positioning",
+      "question": "亿库硅藻板是否对家中的无线信号传输有影响？",
+      "aliases": [],
+      "answer": "会有部分影响，如果是在封闭的用亿库硅藻板打造的房子里的电子设施设备信号会受到\n影响，但如果用亿库硅藻板用于普通装修影响不大。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-013",
+      "category": "product_positioning",
+      "question": "亿库硅藻板是否支持无缝拼接？",
+      "aliases": [],
+      "answer": "亿库硅藻板生产出来表面光滑平整，侧面切口整齐适合无缝拼接，但是也需要其他辅助材料使其紧密贴合",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-014",
+      "category": "product_positioning",
+      "question": "亿库硅藻板是否适用于不同风格的家居装修？",
+      "aliases": [],
+      "answer": "亿库硅藻板可贴纸、布、PVC、木皮、铝板、瓷砖等饰面材料，还可以钉气钉、螺钉可切割。适用范围广，可改造空间大，适用于不同风格的家居装修。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-015",
+      "category": "product_positioning",
+      "question": "亿库硅藻板在田园风格装修中是否适用？",
+      "aliases": [],
+      "answer": "适用",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-016",
+      "category": "product_positioning",
+      "question": "亿库硅藻板可以用来做家具吗？",
+      "aliases": [],
+      "answer": "可以，由于其可贴纸、布、PVC、木皮、铝板、等饰面材料，还可以钉气钉、螺钉可切割等特性，非常适合用来做书桌、书柜、衣柜、床等家具。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-017",
+      "category": "product_positioning",
+      "question": "亿库硅藻板是否适合于木质家具搭配使用？",
+      "aliases": [],
+      "answer": "适合",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-018",
+      "category": "product_positioning",
+      "question": "亿库硅藻板是否支持定制化配色方案？",
+      "aliases": [],
+      "answer": "支持",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-019",
+      "category": "product_positioning",
+      "question": "亿库硅藻板是否适用于夜间照明的环境？",
+      "aliases": [],
+      "answer": "亿库硅藻板系列中的发光储能板适用于夜间照明环境",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-020",
+      "category": "product_positioning",
+      "question": "亿库硅藻板在不同季节的气候条件下会有怎样的变化？",
+      "aliases": [],
+      "answer": "没什么变化，亿库硅藻板稳定性强",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-021",
+      "category": "product_positioning",
+      "question": "亿库硅藻板是否适合在高原地区使用？",
+      "aliases": [],
+      "answer": "合适，亿库硅藻板遇热遇水都不膨胀变形，抗压能力强",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-022",
+      "category": "product_positioning",
+      "question": "亿库硅藻板在沿海地区是否容易受到盐分侵蚀？",
+      "aliases": [],
+      "answer": "不会，因为亿库硅藻板的原材料取自深海的硅藻土以及贝壳粉，它们本身就不受盐分的侵蚀。并且亿库硅藻板还可以广泛应用在海洋养殖业中。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-023",
+      "category": "product_positioning",
+      "question": "亿库硅藻板表面硬度是多少？",
+      "aliases": [],
+      "answer": "7H以上，并且无色差，亮度95以上",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-024",
+      "category": "product_positioning",
+      "question": "亿库硅藻板是如何应用在养殖业当中的？",
+      "aliases": [],
+      "answer": "新型硅藻板具有良好的生物属性，可以代替传统养殖帆布，新型硅藻板光滑平整，清洗方便，不会像传统养殖帆布一样有褶皱而堆积粪便，新型硅藻板清洗方便，不易堆积粪便，还可以降低氨氮指数，不仅能净化水质，还能释放中远红外线促进生物生长。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-025",
+      "category": "product_positioning",
+      "question": "亿库硅藻板装饰墙面好吗？",
+      "aliases": [],
+      "answer": "亿库硅藻板是装饰墙面的理想材料，可定制，防霉防虫，防水阻燃、隔音降噪、无醛净醛。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-026",
+      "category": "product_positioning",
+      "question": "使用硅藻板会过敏吗？",
+      "aliases": [],
+      "answer": "不会",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-027",
+      "category": "product_positioning",
+      "question": "硅藻板有味道吗？",
+      "aliases": [],
+      "answer": "没有",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-028",
+      "category": "product_positioning",
+      "question": "硅藻板握钉力是多少？",
+      "aliases": [],
+      "answer": "正面1250n/m2，侧面950n/m2",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-029",
+      "category": "product_positioning",
+      "question": "硅藻板是怎么净化甲醛？",
+      "aliases": [],
+      "answer": "硅藻板不仅本身不释放任何对人体有害的化学成分，而且可不断吸附分解其他建材释放出的有害气体，将有害气体转化为无毒无害的二氧化碳、氧气和水。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-030",
+      "category": "product_positioning",
+      "question": "什么是中远红外线？",
+      "aliases": [],
+      "answer": "红外线是一种电磁波，波长较长的是远红外线。远红外线可以与人体内的水分子发生共振，从而引发细胞共振，加快新陈代谢、促进血液循环，减少疲劳，还可以净化空气。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    },
+    {
+      "id": "docfaq-031",
+      "category": "product_positioning",
+      "question": "家里有老人、小孩，要装修房子用什么建材比较好？",
+      "aliases": [],
+      "answer": "可以选用硅藻板，硅藻板绿色环保，它无醛无重金属，防虫防霉、防水阻燃、隔音降噪的特性都非常适合家庭装修。",
+      "follow_up": "",
+      "tags": [],
+      "priority": 80,
+      "source_note": "Imported from customer_top_questions_20260427084321.docx"
+    }
+  ]
+}

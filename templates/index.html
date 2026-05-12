@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#6c86a1">
+    <meta name="cs-admin-token" content="{{ cs_admin_token }}">
+    <title>客服实验台（cs_lab）</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=32">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="ambient ambient-a"></div>
+        <div class="ambient ambient-b"></div>
+        <div class="ambient ambient-c"></div>
+        <div class="dashboard-shell">
+            <aside class="dashboard-sidebar">
+                <div class="dashboard-side-brand">
+                    <img class="brand-logo" src="{{ url_for('static', filename='company-logo.png') }}" alt="">
+                    <div>
+                        <strong>客服实验台</strong>
+                        <span>cs_lab</span>
+                    </div>
+                </div>
+                <nav class="dashboard-side-nav" aria-label="菜单">
+                    <a class="dashboard-side-link is-active" href="#kb" data-view-link="kb">知识库</a>
+                    <a class="dashboard-side-link" href="#cslog" data-view-link="cslog">客服记录</a>
+                    <a class="dashboard-side-link" href="#cs" data-view-link="cs">AI 客服</a>
+                </nav>
+            </aside>
+            <div class="dashboard-main">
+                <header class="site-header reveal">
+                    <div class="site-brand">
+                        <img class="brand-logo" src="{{ url_for('static', filename='company-logo.png') }}" alt="">
+                        <div class="brand-text">
+                            <strong>客服实验台</strong>
+                            <span>独立进程 · 端口默认 8787 · 数据在 cs_lab/web_runs</span>
+                        </div>
+                    </div>
+                    <nav class="site-nav" aria-label="快捷">
+                        <button class="nav-link nav-link-accent cs-entry-btn" type="button" data-cs-open>打开 AI 客服</button>
+                    </nav>
+                </header>
+
+                <main class="page">
+                    <section id="kb" class="panel history-panel reveal" data-view="kb" style="display:none;">
+                        <div class="history-head">
+                            <div class="history-head-copy">
+                                <h2>知识库</h2>
+                                <p>查看客服知识库结构与 FAQ，可按类目浏览文档切片与标准问答。</p>
+                            </div>
+                        </div>
+                        <section class="panel" style="margin-top: 8px;">
+                            <div class="section-head">
+                                <h2>知识库概览</h2>
+                                <p>统计当前类目数量、FAQ 条数、问法变体与文档切片规模。</p>
+                            </div>
+                            <div class="history-list">
+                                <article class="history-item">
+                                    <div class="history-meta">
+                                        <strong>类目 {{ cs_kb_overview.category_count }} 个</strong>
+                                        <span>FAQ {{ cs_kb_overview.faq_items }} 条</span>
+                                        <span>问法变体 {{ cs_kb_overview.question_variants }} 个</span>
+                                        <span>文档切片 {{ cs_kb_overview.doc_chunks }} 段</span>
+                                        <span>人工条目 {{ cs_kb_overview.manual_items }} 条</span>
+                                    </div>
+                                </article>
+                                {% for category in cs_kb_browser.categories %}
+                                <details class="history-item kb-browser-card">
+                                    <summary class="kb-browser-summary">
+                                        <div class="history-meta">
+                                            <strong>{{ category.label }}</strong>
+                                            <span>{{ category.description or '暂无描述' }}</span>
+                                            <span>条目 {{ category.item_count }} 条</span>
+                                            <span>问法 {{ category.question_count }} 个</span>
+                                        </div>
+                                        <span class="kb-browser-toggle">展开</span>
+                                    </summary>
+                                    <div class="kb-entry-list">
+                                        {% if category.entries %}
+                                        {% for entry in category.entries %}
+                                        <article class="kb-entry">
+                                            <div class="kb-entry-head">
+                                                <strong>{{ entry.question }}</strong>
+                                                {% if entry.is_manual %}
+                                                <span class="kb-chip">人工</span>
+                                                {% endif %}
+                                            </div>
+                                            <p><strong>回答</strong> {{ entry.answer }}</p>
+                                            {% if entry.aliases %}
+                                            <p><strong>相似问法</strong> {{ entry.aliases|join(' / ') }}</p>
+                                            {% endif %}
+                                            {% if entry.follow_up %}
+                                            <p><strong>建议追问</strong> {{ entry.follow_up }}</p>
+                                            {% endif %}
+                                            <p class="kb-entry-meta">
+                                                来源：{{ entry.source }}
+                                                {% if entry.tags %}
+                                                · 标签：{{ entry.tags|join(' / ') }}
+                                                {% endif %}
+                                            </p>
+                                        </article>
+                                        {% endfor %}
+                                        {% else %}
+                                        <article class="kb-entry">
+                                            <p>该类目下暂无 FAQ 条目。</p>
+                                        </article>
+                                        {% endif %}
+                                    </div>
+                                </details>
+                                {% endfor %}
+                                {% if cs_kb_browser.documents %}
+                                <details class="history-item kb-browser-card">
+                                    <summary class="kb-browser-summary">
+                                        <div class="history-meta">
+                                            <strong>文档资料</strong>
+                                            <span>长文档会切分为多个段落，便于检索与客服引用。</span>
+                                            <span>文档 {{ cs_kb_browser.documents|length }} 个</span>
+                                            <span>切片 {{ cs_kb_overview.doc_chunks }} 段</span>
+                                        </div>
+                                        <span class="kb-browser-toggle">展开</span>
+                                    </summary>
+                                    <div class="kb-doc-list">
+                                        {% for doc in cs_kb_browser.documents %}
+                                        <details class="kb-doc-group">
+                                            <summary class="kb-doc-summary">
+                                                <strong>{{ doc.label }}</strong>
+                                                <span>{{ doc.chunk_count }} 个段落</span>
+                                            </summary>
+                                            <div class="kb-doc-preview-list">
+                                                {% for section in doc.sections %}
+                                                <article class="kb-entry kb-entry-doc">
+                                                    <p><strong>{{ section.title }}</strong></p>
+                                                    <p>{{ section.preview }}</p>
+                                                    <p class="kb-entry-meta">来源：{{ section.source }}</p>
+                                                </article>
+                                                {% endfor %}
+                                            </div>
+                                        </details>
+                                        {% endfor %}
+                                    </div>
+                                </details>
+                                {% endif %}
+                            </div>
+                        </section>
+                        <section class="panel" style="margin-top: 12px;">
+                            <div class="section-head">
+                                <h2>遗漏问题复盘</h2>
+                                <p>将未命中知识库的用户问题修订为 FAQ。</p>
+                            </div>
+                            <div class="history-list">
+                                <article class="history-item">
+                                    <div class="history-meta">
+                                        <strong>待处理 {{ cs_miss_summary.open_count }} 条</strong>
+                                        <span>累计 {{ cs_miss_summary.total_count }} 条</span>
+                                        <span>已修订 {{ cs_miss_summary.reviewed_count }} 条</span>
+                                        <span>
+                                            原因分布：
+                                            {% if cs_miss_summary.reason_counts %}
+                                                {% for item in cs_miss_summary.reason_counts %}
+                                                    {{ item.reason }} {{ item.count }} 次{% if not loop.last %} / {% endif %}
+                                                {% endfor %}
+                                            {% else %}
+                                                暂无
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                </article>
+                                {% for miss in cs_missed_questions %}
+                                <article class="history-item">
+                                    <div class="history-meta">
+                                        <strong>#{{ miss.id }} · {{ miss.reason }}</strong>
+                                        <span>用户 {{ miss.user_id_display }} · 会话 {{ miss.conversation_id }} · {{ miss.created_at }}</span>
+                                        <span>用户问：{{ miss.user_message }}</span>
+                                        {% if miss.assistant_message %}
+                                        <span>AI 答：{{ miss.assistant_message }}</span>
+                                        {% endif %}
+                                        <span>状态：{{ miss.status }} · 置信度 {{ miss.confidence or '未知' }}</span>
+                                    </div>
+                                    {% if miss.status != 'reviewed' %}
+                                    <form action="{{ url_for('cs_review_apply') }}" method="post" class="collector-grid" style="margin-top: 12px;">
+                                        <input type="hidden" name="admin_access_token" value="{{ cs_admin_token }}">
+                                        <input type="hidden" name="miss_id" value="{{ miss.id }}">
+                                        <input type="hidden" name="conversation_id" value="{{ miss.conversation_id }}">
+                                        <label>
+                                            <span>类目</span>
+                                            <select name="category">
+                                                {% for category in cs_kb_overview.categories %}
+                                                <option value="{{ category.id }}">{{ category.label }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </label>
+                                        <label>
+                                            <span>标准问题</span>
+                                            <input type="text" name="question" value="{{ miss.user_message }}">
+                                        </label>
+                                        <label class="grid-span-2">
+                                            <span>相似问法</span>
+                                            <input type="text" name="aliases" placeholder="多个用逗号或顿号分隔">
+                                        </label>
+                                        <label class="grid-span-2">
+                                            <span>标准回答</span>
+                                            <textarea name="answer" placeholder="写入对外可用的标准回复"></textarea>
+                                        </label>
+                                        <label class="grid-span-2">
+                                            <span>建议追问</span>
+                                            <input type="text" name="follow_up" placeholder="可选">
+                                        </label>
+                                        <label class="grid-span-2">
+                                            <span>标签</span>
+                                            <input type="text" name="tags" placeholder="多个用逗号分隔">
+                                        </label>
+                                        <div class="history-actions">
+                                            <button class="primary-btn" type="submit">保存到知识库</button>
+                                        </div>
+                                    </form>
+                                    {% else %}
+                                    <div class="history-actions" style="margin-top: 12px;">
+                                        <span class="secondary-btn is-active">已修订 · 知识条目 {{ miss.knowledge_entry_id or '—' }}</span>
+                                    </div>
+                                    {% endif %}
+                                </article>
+                                {% else %}
+                                <article class="history-item">
+                                    <div class="history-meta">
+                                        <strong>暂无遗漏问题</strong>
+                                        <span>当前没有待处理或未命中的客服问题。</span>
+                                    </div>
+                                </article>
+                                {% endfor %}
+                            </div>
+                        </section>
+                    </section>
+
+                    <section id="cslog" class="panel history-panel reveal" data-view="cslog" style="display:none;">
+                        <div class="history-head">
+                            <div class="history-head-copy">
+                                <h2>客服记录</h2>
+                                <p>会话与消息筛选；知识库在「知识库」页。</p>
+                            </div>
+                        </div>
+                        <section class="panel" style="margin-top: 8px;">
+                            <form action="{{ url_for('index') }}" method="get" class="collector-grid">
+                                <label>
+                                    <span>用户 ID</span>
+                                    <select name="cs_user_id">
+                                        <option value="">全部用户</option>
+                                        {% for user in cs_user_summaries %}
+                                        <option value="{{ user.user_id }}" {% if cs_user_id == user.user_id %}selected{% endif %}>
+                                            {{ user.user_id }}（{{ user.conversation_count }}个会话 / {{ user.message_count }}条消息）
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                                <label>
+                                    <span>会话（按用户 ID 分组）</span>
+                                    <select name="cs_conversation_id">
+                                        {% for group in cs_conversation_groups %}
+                                        <optgroup label="{{ group.user_id }}">
+                                            {% for conv in group.conversations %}
+                                            <option value="{{ conv.conversation_id }}" {% if cs_conversation_id == conv.conversation_id %}selected{% endif %}>
+                                                {{ conv.conversation_id }}（{{ conv.message_count }}条）
+                                            </option>
+                                            {% endfor %}
+                                        </optgroup>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                                <label>
+                                    <span>关键词</span>
+                                    <input type="text" name="cs_keyword" value="{{ cs_keyword }}" placeholder="例如：报价、学校、转人工">
+                                </label>
+                                <div class="history-actions">
+                                    <button class="secondary-btn" type="submit">查询</button>
+                                    <a class="secondary-btn" href="{{ url_for('index') }}?cs_user_id={{ cs_user_id }}&cs_conversation_id={{ cs_conversation_id }}#cslog">清空</a>
+                                </div>
+                            </form>
+                        </section>
+                        <section class="panel" style="margin-top: 12px;">
+                            {% if cs_messages %}
+                            <div class="history-list">
+                                <article class="history-item">
+                                    <div class="history-meta">
+                                        <strong>当前用户</strong>
+                                        <span>{{ cs_current_user_id }}</span>
+                                        <span>当前会话 {{ cs_conversation_id }}</span>
+                                    </div>
+                                </article>
+                                {% for msg in cs_messages %}
+                                <article class="history-item">
+                                    <div class="history-meta">
+                                        <strong>{{ '客户' if msg.role == 'user' else 'AI客服' }}</strong>
+                                        <span>{{ msg.created_at }}</span>
+                                        <span>用户ID：{{ msg.user_id_display }}</span>
+                                        {% if msg.meta and msg.meta.degraded %}
+                                        <span>回答模式：知识库直答（AI 不可用时降级）</span>
+                                        {% endif %}
+                                        {% if msg.meta and msg.meta.confidence %}
+                                        <span>置信度：{{ msg.meta.confidence }}</span>
+                                        {% endif %}
+                                        {% if msg.meta and msg.meta.sources %}
+                                        <span>命中来源：{{ msg.meta.sources|join(' / ') }}</span>
+                                        {% endif %}
+                                        <span>{{ msg.content }}</span>
+                                    </div>
+                                </article>
+                                {% endfor %}
+                            </div>
+                            {% else %}
+                            <p class="collector-note">暂无匹配消息，请切换会话或清空关键词后重试。</p>
+                            {% endif %}
+                        </section>
+                    </section>
+
+                    <section id="cs-page" class="panel cs-widget cs-page-panel" data-cs-widget data-view="cs" aria-hidden="true" style="display:none;">
+                        <header class="cs-header">
+                            <div class="cs-title">
+                                <strong>AI 销售客服</strong>
+                                <span>cs_lab · 可转人工</span>
+                                <span>访客ID：<span data-cs-user-label></span></span>
+                            </div>
+                        </header>
+                        <div class="cs-body" data-cs-body>
+                            <div class="cs-msg cs-msg-assistant">
+                                <div class="cs-bubble">
+                                    你好，这是客服实验台。可在此调试对话、转人工与知识库命中。
+                                </div>
+                            </div>
+                            {% if not cs_api_configured %}
+                            <div class="cs-msg cs-msg-system">
+                                <div class="cs-bubble">
+                                    未配置 OPENAI_API_KEY（或 cs_api_key）：当前为「仅知识库」模式（不做大模型润色）。配置密钥并重启后可启用完整 AI 客服；也可将 local_settings.json 放在本目录或上级目录。
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <footer class="cs-footer">
+                            <button class="cs-handoff" type="button" data-cs-handoff>转人工</button>
+                            <form class="cs-form" data-cs-form>
+                                <input class="cs-input" type="text" placeholder="输入你的问题…" data-cs-input>
+                                <button class="cs-send" type="submit">发送</button>
+                            </form>
+                        </footer>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}?v=54"></script>
+</body>
+</html>

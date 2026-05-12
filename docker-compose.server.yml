@@ -1,0 +1,47 @@
+name: mvpserver666666
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mvp-cs-lab-server666666
+    container_name: mvp-cs-lab-server666666
+    restart: unless-stopped
+    env_file:
+      - .env.server666666
+    expose:
+      - "8787"
+    volumes:
+      - mvp-web-runs-server666666:/app/web_runs
+      - ./knowledge_base:/app/knowledge_base
+      - ./service_mock_data.json:/app/service_mock_data.json:ro
+    networks:
+      - mvp-server-net666666
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: mvp-nginx-server666666
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+    environment:
+      SERVER_NAME: ${SERVER_NAME}
+    volumes:
+      - ./ops/nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./.deploy/nginx/.htpasswd:/etc/nginx/.htpasswd:ro
+    command: >
+      /bin/sh -c "envsubst '$$SERVER_NAME' < /etc/nginx/templates/default.conf.template > /etc/nginx/conf.d/default.conf
+      && nginx -g 'daemon off;'"
+    networks:
+      - mvp-server-net666666
+
+volumes:
+  mvp-web-runs-server666666:
+    name: mvp-web-runs-server666666
+
+networks:
+  mvp-server-net666666:
+    name: mvp-server-net666666

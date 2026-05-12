@@ -1,0 +1,8 @@
+local_settings.json
+.env.docker666666
+.env.server666666
+.deploy/
+__pycache__/
+tests/__pycache__/
+web_runs/
+*.pyc

@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+web_runs/
+tests/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+local_settings.json

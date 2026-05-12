@@ -1,0 +1,27 @@
+name: mvp666666
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mvp-cs-lab666666
+    container_name: mvp-cs-lab666666
+    env_file:
+      - .env.docker666666
+    ports:
+      - "127.0.0.1:18787:8787"
+    volumes:
+      - mvp-web-runs666666:/app/web_runs
+      - ./knowledge_base:/app/knowledge_base
+      - ./service_mock_data.json:/app/service_mock_data.json:ro
+    networks:
+      - mvp-net666666
+
+volumes:
+  mvp-web-runs666666:
+    name: mvp-web-runs666666
+
+networks:
+  mvp-net666666:
+    name: mvp-net666666
